@@ -9,6 +9,12 @@ type Dict = {
   nav: { how: string; tiers: string; service: string; faq: string; request: string };
   badge: string;
   hero: { title: string; sub: string; cta: string; gh: string };
+  trace: {
+    q: string; without: string; with: string; note: string;
+    tags: { a: string; r: string; s: string };
+    before: { k: "a" | "r"; t: string }[];
+    after: { k: "a" | "s"; t: string }[];
+  };
   problem: { label: string; title: string; body: string };
   how: { label: string; title: string; steps: { t: string; d: string }[]; note: string };
   tiers: { label: string; title: string; items: { name: string; tag: string; d: string }[] };
@@ -44,6 +50,25 @@ const en: Dict = {
     sub: "ThinkTrim adjusts a model's internal activations at runtime so it stops re-checking answers it already has. No retraining. The weights are never changed.",
     cta: "Request a tune",
     gh: "GitHub",
+  },
+  trace: {
+    q: "What is 17 × 24?",
+    without: "Without ThinkTrim",
+    with: "With ThinkTrim",
+    note: "Illustration of the behaviour. Not a measurement.",
+    tags: { a: "answer", r: "re-check", s: "exit" },
+    before: [
+      { k: "a", t: "17 × 24 = 408." },
+      { k: "r", t: "Wait, let me double-check." },
+      { k: "r", t: "17 × 20 = 340, 17 × 4 = 68, 340 + 68 = 408." },
+      { k: "r", t: "Once more the other way: 24 × 17 = 408." },
+      { k: "a", t: "So the answer is 408." },
+    ],
+    after: [
+      { k: "a", t: "17 × 24 = 408." },
+      { k: "s", t: "Answer settled. Stop thinking." },
+      { k: "a", t: "408" },
+    ],
   },
   problem: {
     label: "Problem",
@@ -147,6 +172,25 @@ const ko: Dict = {
     sub: "ThinkTrim은 실행 중에 모델 내부 활성값을 조정해, 이미 찾은 답을 다시 검토하는 일을 줄입니다. 재학습 없이, 가중치는 바꾸지 않습니다.",
     cta: "튜닝 요청",
     gh: "GitHub",
+  },
+  trace: {
+    q: "17 × 24는 얼마인가?",
+    without: "ThinkTrim 없이",
+    with: "ThinkTrim 적용",
+    note: "동작을 보여주는 예시이며 측정값이 아닙니다.",
+    tags: { a: "답", r: "재확인", s: "종료" },
+    before: [
+      { k: "a", t: "17 × 24 = 408." },
+      { k: "r", t: "잠깐, 다시 확인해 보자." },
+      { k: "r", t: "17 × 20 = 340, 17 × 4 = 68, 340 + 68 = 408." },
+      { k: "r", t: "순서를 바꿔서 한 번 더: 24 × 17 = 408." },
+      { k: "a", t: "따라서 답은 408이다." },
+    ],
+    after: [
+      { k: "a", t: "17 × 24 = 408." },
+      { k: "s", t: "답이 확정됐다. 생각을 멈춘다." },
+      { k: "a", t: "408" },
+    ],
   },
   problem: {
     label: "문제",

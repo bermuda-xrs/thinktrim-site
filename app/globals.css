@@ -13,8 +13,8 @@
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-latin), var(--font-kr), system-ui, sans-serif;
+  --font-mono: var(--font-mono-latin), var(--font-kr), ui-monospace, monospace;
 }
 
 html {
@@ -25,8 +25,44 @@ html {
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-latin), var(--font-kr), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+html[lang="ko"] body {
+  word-break: keep-all;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+.mono {
+  font-family: var(--font-mono-latin), var(--font-kr), ui-monospace, monospace;
+}
+
+/* Hero trace: plays once on load, line by line */
+.trace-line {
+  animation: line-in 0.5s ease-out backwards;
+  animation-delay: calc(var(--i) * 0.45s + 0.3s);
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.glass {
+  position: relative;
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(60% 40% at 15% 0%, rgba(255, 255, 255, 0.16), transparent 70%);
+}
+.rule {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 /* Monochrome background: slow grey shapes + grain, behind everything */
@@ -43,7 +79,7 @@ body {
   position: absolute;
   border-radius: 9999px;
   filter: blur(80px);
-  opacity: 0.55;
+  opacity: 0.7;
   animation: drift 40s ease-in-out infinite alternate;
 }
 .bg-scene::before {
@@ -129,7 +165,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .bg-scene::before,
-  .bg-scene::after {
+  .bg-scene::after,
+  .trace-line {
     animation: none;
   }
   * {
@@ -148,7 +185,8 @@ body {
   .btn:hover {
     background: #333333;
   }
-  .grain {
+  .grain,
+  .glass::before {
     display: none;
   }
 }

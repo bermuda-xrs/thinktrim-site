@@ -2,111 +2,133 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GITHUB, isLang, t } from "@/lib/content";
 
-const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="font-mono text-xs uppercase tracking-widest text-muted">{children}</p>
-);
-const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">{children}</h2>
-);
-const Section = ({ id, children }: { id?: string; children: React.ReactNode }) => (
-  <section id={id} className="mx-auto w-full max-w-5xl scroll-mt-24 px-4 py-16 md:py-24">{children}</section>
+// Editorial section: narrow label rail on the left, content on the right, hairline above.
+const Section = ({ id, label, title, children }: { id?: string; label: string; title: string; children?: React.ReactNode }) => (
+  <section id={id} className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 md:py-28">
+    <div className="rule grid gap-6 pt-6 md:grid-cols-[11rem_1fr] md:gap-10">
+      <p className="mono text-sm text-muted">{label}</p>
+      <div>
+        <h2 className="max-w-3xl text-3xl font-medium leading-[1.1] tracking-tight md:text-5xl">{title}</h2>
+        {children}
+      </div>
+    </div>
+  </section>
 );
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const d = t(lang);
+  const tr = d.trace;
+  const tagOf = (k: "a" | "r" | "s") => tr.tags[k];
+  const Lines = ({ rows, offset }: { rows: { k: "a" | "r" | "s"; t: string }[]; offset: number }) => (
+    <ol className="mono mt-3 space-y-2 text-[0.8125rem] leading-snug">
+      {rows.map((r, i) => (
+        <li key={i} className="trace-line grid grid-cols-[4.5rem_1fr] gap-3" style={{ ["--i" as string]: offset + i }}>
+          <span className={r.k === "r" ? "text-muted" : r.k === "s" ? "text-bg bg-fg self-start rounded px-1.5 py-0.5 text-center" : "text-fg"}>
+            {tagOf(r.k)}
+          </span>
+          <span className={r.k === "r" ? "text-muted" : "text-fg"}>{r.t}</span>
+        </li>
+      ))}
+    </ol>
+  );
+
   return (
     <>
-      <section className="mx-auto w-full max-w-5xl px-4 pb-8 pt-20 md:pt-32">
-        <span className="glass inline-block rounded-full px-3 py-1 font-mono text-xs">{d.badge}</span>
-        <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight md:text-7xl">{d.hero.title}</h1>
-        <p className="mt-6 max-w-2xl text-lg text-muted">{d.hero.sub}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href={`/${lang}/request`} className="btn btn-solid">{d.hero.cta}</Link>
-          <a href={GITHUB} className="btn glass">{d.hero.gh}</a>
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-16 md:min-h-[calc(100vh-5rem)] md:grid-cols-[1.15fr_1fr] md:pt-10">
+        <div>
+          <span className="glass mono inline-block rounded-full px-3 py-1 text-xs">{d.badge}</span>
+          <h1 className="mt-7 text-[2.5rem] font-medium leading-[1.02] tracking-[-0.03em] md:text-[4.25rem]">{d.hero.title}</h1>
+          <p className="mt-6 max-w-xl text-lg text-muted">{d.hero.sub}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href={`/${lang}/request`} className="btn btn-solid">{d.hero.cta}</Link>
+            <a href={GITHUB} className="btn glass">{d.hero.gh}</a>
+          </div>
         </div>
+
+        <figure className="glass rounded-3xl p-5 md:p-6" aria-label={d.trace.note}>
+          <p className="mono text-sm"><span className="text-muted">Q:</span> {tr.q}</p>
+          <div className="mt-5">
+            <p className="mono text-xs text-muted">{tr.without}</p>
+            <Lines rows={tr.before} offset={0} />
+          </div>
+          <div className="rule mt-6 pt-5">
+            <p className="mono text-xs text-muted">{tr.with}</p>
+            <Lines rows={tr.after} offset={tr.before.length} />
+          </div>
+          <figcaption className="mono mt-5 text-xs text-muted">{tr.note}</figcaption>
+        </figure>
       </section>
 
-      <Section>
-        <Label>{d.problem.label}</Label>
-        <H2>{d.problem.title}</H2>
-        <p className="mt-5 max-w-2xl text-muted">{d.problem.body}</p>
+      <Section label={d.problem.label} title={d.problem.title}>
+        <p className="mt-6 max-w-2xl text-lg text-muted">{d.problem.body}</p>
       </Section>
 
-      <Section id="how">
-        <Label>{d.how.label}</Label>
-        <H2>{d.how.title}</H2>
-        <ol className="mt-8 grid gap-4 md:grid-cols-4">
+      <Section id="how" label={d.how.label} title={d.how.title}>
+        <ol className="mt-10">
           {d.how.steps.map((s, i) => (
-            <li key={s.t} className="glass rounded-2xl p-5">
-              <p className="font-mono text-xs text-muted">0{i + 1}</p>
-              <h3 className="mt-3 font-semibold">{s.t}</h3>
-              <p className="mt-2 text-sm text-muted">{s.d}</p>
+            <li key={s.t} className="rule grid gap-2 py-6 md:grid-cols-[3rem_14rem_1fr] md:gap-6">
+              <span className="mono text-sm text-muted">{i + 1}</span>
+              <h3 className="text-xl font-medium">{s.t}</h3>
+              <p className="max-w-xl text-muted">{s.d}</p>
             </li>
           ))}
         </ol>
-        <p className="mt-6 max-w-2xl border-l border-white/30 pl-4 text-sm">{d.how.note}</p>
+        <p className="rule pt-6 text-fg md:max-w-2xl">{d.how.note}</p>
       </Section>
 
-      <Section id="tiers">
-        <Label>{d.tiers.label}</Label>
-        <H2>{d.tiers.title}</H2>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+      <Section id="tiers" label={d.tiers.label} title={d.tiers.title}>
+        <div className="mt-10">
           {d.tiers.items.map((x) => (
-            <div key={x.name} className="glass rounded-2xl p-6">
-              <p className="font-mono text-xs text-muted">{x.tag}</p>
-              <h3 className="mt-2 text-2xl font-semibold">{x.name}</h3>
-              <p className="mt-3 text-sm text-muted">{x.d}</p>
+            <div key={x.name} className="rule grid gap-2 py-6 md:grid-cols-[14rem_1fr_12rem] md:gap-6">
+              <h3 className="text-2xl font-medium">{x.name}</h3>
+              <p className="max-w-xl text-muted">{x.d}</p>
+              <p className="mono text-sm text-muted md:text-right">{x.tag}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      <Section>
-        <div className="glass rounded-3xl p-8 md:p-12">
-          <Label>{d.endless.label}</Label>
-          <H2>{d.endless.title}</H2>
-          <p className="mt-5 max-w-2xl text-muted">{d.endless.body}</p>
+      <Section label={d.endless.label} title={d.endless.title}>
+        <div className="glass mt-8 max-w-2xl rounded-3xl p-6 md:p-8">
+          <p className="text-muted">{d.endless.body}</p>
         </div>
       </Section>
 
-      <Section id="service">
-        <Label>{d.service.label}</Label>
-        <H2>{d.service.title}</H2>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <div className="glass rounded-2xl p-6">
-            <h3 className="font-semibold">{d.service.sendTitle}</h3>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted">{d.service.send.map((s) => <li key={s}>{s}</li>)}</ul>
+      <Section id="service" label={d.service.label} title={d.service.title}>
+        <div className="glass mt-10 grid gap-8 rounded-3xl p-6 md:grid-cols-2 md:p-10">
+          <div>
+            <h3 className="font-medium">{d.service.sendTitle}</h3>
+            <ul className="mt-4 space-y-3 text-muted">{d.service.send.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
-          <div className="glass rounded-2xl p-6">
-            <h3 className="font-semibold">{d.service.getTitle}</h3>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted">{d.service.get.map((s) => <li key={s}>{s}</li>)}</ul>
+          <div>
+            <h3 className="font-medium">{d.service.getTitle}</h3>
+            <ul className="mt-4 space-y-3 text-muted">{d.service.get.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
-        </div>
-        <div className="mt-6 flex flex-wrap items-center gap-4">
-          <p className="font-mono">{d.service.price}</p>
-          <Link href={`/${lang}/request`} className="btn btn-solid">{d.service.cta}</Link>
+          <div className="rule flex flex-wrap items-center justify-between gap-4 pt-6 md:col-span-2">
+            <p className="mono">{d.service.price}</p>
+            <Link href={`/${lang}/request`} className="btn btn-solid">{d.service.cta}</Link>
+          </div>
         </div>
       </Section>
 
-      <Section id="faq">
-        <Label>{d.faq.label}</Label>
-        <H2>{d.faq.title}</H2>
-        <div className="mt-8 space-y-3">
+      <Section id="faq" label={d.faq.label} title={d.faq.title}>
+        <div className="mt-10">
           {d.faq.items.map((x) => (
-            <details key={x.q} className="glass rounded-2xl p-5">
-              <summary className="cursor-pointer font-medium">{x.q}</summary>
-              <p className="mt-3 text-sm text-muted">{x.a}</p>
+            <details key={x.q} className="rule group py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
+                {x.q}
+                <span aria-hidden className="mono text-muted transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 max-w-2xl text-muted">{x.a}</p>
             </details>
           ))}
         </div>
       </Section>
 
-      <Section id="results">
-        <Label>{d.results.label}</Label>
-        <H2>{d.results.title}</H2>
-        <p className="mt-5 font-mono text-sm text-muted">{d.results.body}</p>
+      <Section id="results" label={d.results.label} title={d.results.title}>
+        <p className="mono mt-6 text-sm text-muted">{d.results.body}</p>
       </Section>
     </>
   );
