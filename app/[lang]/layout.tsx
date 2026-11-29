@@ -33,7 +33,7 @@ export default async function Layout({
       <body className="min-h-screen flex flex-col">
         <div className="bg-scene" aria-hidden />
         <div className="grain" aria-hidden />
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 glass rounded-lg px-3 py-2">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 glass px-3 py-2">
           {t(lang).skip}
         </a>
         <Nav lang={lang} />

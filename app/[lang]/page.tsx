@@ -6,9 +6,9 @@ import { GITHUB, isLang, t } from "@/lib/content";
 const Section = ({ id, label, title, children }: { id?: string; label: string; title: string; children?: React.ReactNode }) => (
   <section id={id} className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 md:py-28">
     <div className="rule grid gap-6 pt-6 md:grid-cols-[11rem_1fr] md:gap-10">
-      <p className="mono text-sm text-muted">{label}</p>
+      <p className="mono text-sm text-muted">~/{label.toLowerCase().replace(/[\s()]+/g, "-").replace(/-$/, "")}</p>
       <div>
-        <h2 className="max-w-3xl text-3xl font-medium leading-[1.1] tracking-tight md:text-5xl">{title}</h2>
+        <h2 className="max-w-3xl text-2xl font-medium leading-[1.15] tracking-[-0.03em] md:text-4xl">{title}</h2>
         {children}
       </div>
     </div>
@@ -25,7 +25,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     <ol className="mono mt-3 space-y-2 text-[0.8125rem] leading-snug">
       {rows.map((r, i) => (
         <li key={i} className="trace-line grid grid-cols-[4.5rem_1fr] gap-3" style={{ ["--i" as string]: offset + i }}>
-          <span className={r.k === "r" ? "text-muted" : r.k === "s" ? "text-bg bg-fg self-start rounded px-1.5 py-0.5 text-center" : "text-fg"}>
+          <span className={r.k === "r" ? "text-muted" : r.k === "s" ? "text-bg bg-fg self-start px-1.5 py-0.5 text-center" : "text-fg"}>
             {tagOf(r.k)}
           </span>
           <span className={r.k === "r" ? "text-muted" : "text-fg"}>{r.t}</span>
@@ -38,8 +38,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     <>
       <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-16 md:min-h-[calc(100vh-5rem)] md:grid-cols-[1.15fr_1fr] md:pt-10">
         <div>
-          <span className="glass mono inline-block rounded-full px-3 py-1 text-xs">{d.badge}</span>
-          <h1 className="mt-7 text-[2.5rem] font-medium leading-[1.02] tracking-[-0.03em] md:text-[4.25rem]">{d.hero.title}</h1>
+          <span className="glass mono inline-block px-3 py-1 text-xs">{d.badge}</span>
+          <h1 className="mt-7 text-[2rem] font-medium leading-[1.1] tracking-[-0.04em] md:text-[3.25rem]">{d.hero.title}</h1>
           <p className="mt-6 max-w-xl text-lg text-muted">{d.hero.sub}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href={`/${lang}/request`} className="btn btn-solid">{d.hero.cta}</Link>
@@ -47,17 +47,25 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </div>
 
-        <figure className="glass rounded-3xl p-5 md:p-6" aria-label={d.trace.note}>
-          <p className="mono text-sm"><span className="text-muted">Q:</span> {tr.q}</p>
-          <div className="mt-5">
-            <p className="mono text-xs text-muted">{tr.without}</p>
-            <Lines rows={tr.before} offset={0} />
+        <figure className="glass" aria-label={d.trace.note}>
+          <div className="titlebar mono" aria-hidden>
+            <span className="dot" /><span className="dot" /><span className="dot" />
+            <span className="ml-3">thinktrim — zsh</span>
           </div>
-          <div className="rule mt-6 pt-5">
-            <p className="mono text-xs text-muted">{tr.with}</p>
-            <Lines rows={tr.after} offset={tr.before.length} />
+          <div className="p-5 md:p-6">
+            <p className="mono text-sm"><span className="text-muted">$</span> ask &quot;{tr.q}&quot;</p>
+            <div className="mt-5">
+              <p className="mono text-xs text-muted"># {tr.without}</p>
+              <Lines rows={tr.before} offset={0} />
+            </div>
+            <div className="rule mt-6 pt-5">
+              <p className="mono text-xs text-muted"># {tr.with}</p>
+              <Lines rows={tr.after} offset={tr.before.length} />
+            </div>
+            <figcaption className="mono mt-5 text-xs text-muted">
+              # {tr.note}<span className="cursor" aria-hidden />
+            </figcaption>
           </div>
-          <figcaption className="mono mt-5 text-xs text-muted">{tr.note}</figcaption>
         </figure>
       </section>
 
@@ -91,13 +99,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </Section>
 
       <Section label={d.endless.label} title={d.endless.title}>
-        <div className="glass mt-8 max-w-2xl rounded-3xl p-6 md:p-8">
+        <div className="glass mt-8 max-w-2xl p-6 md:p-8">
           <p className="text-muted">{d.endless.body}</p>
         </div>
       </Section>
 
       <Section id="service" label={d.service.label} title={d.service.title}>
-        <div className="glass mt-10 grid gap-8 rounded-3xl p-6 md:grid-cols-2 md:p-10">
+        <div className="glass mt-10 grid gap-8 p-6 md:grid-cols-2 md:p-10">
           <div>
             <h3 className="font-medium">{d.service.sendTitle}</h3>
             <ul className="mt-4 space-y-3 text-muted">{d.service.send.map((s) => <li key={s}>{s}</li>)}</ul>

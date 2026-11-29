@@ -7,7 +7,7 @@ export default function Nav({ lang }: { lang: Lang }) {
   const link = "px-2 py-2 text-sm text-muted hover:text-fg hidden md:inline";
   return (
     <header className="sticky top-3 z-40 mx-3 mt-3 md:mx-auto md:w-full md:max-w-6xl">
-      <nav aria-label="Main" className="glass flex items-center justify-between gap-2 rounded-full px-4 py-2">
+      <nav aria-label="Main" className="glass flex items-center justify-between gap-2 px-4 py-2">
         <Link href={`/${lang}`} className="font-mono text-sm tracking-tight">ThinkTrim</Link>
         <div className="flex items-center gap-1">
           <a href={`/${lang}#how`} className={link}>{d.nav.how}</a>

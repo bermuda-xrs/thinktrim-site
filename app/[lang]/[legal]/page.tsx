@@ -11,7 +11,7 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
   const p = d.legal[legal as (typeof pages)[number]];
   return (
     <article className="mx-auto w-full max-w-3xl px-4 py-20">
-      <div className="glass rounded-3xl p-8">
+      <div className="glass p-8">
         <h1 className="text-3xl font-semibold tracking-tight">{p.title}</h1>
         <p className="mt-6 border border-dashed border-white/50 p-3 font-mono text-sm">{d.legalTodo}</p>
         <p className="mt-6 text-muted">{p.body}</p>

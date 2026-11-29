@@ -6,7 +6,7 @@ export default function Footer({ lang }: { lang: Lang }) {
   const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   return (
     <footer className="mx-3 mb-3 mt-24 md:mx-auto md:w-full md:max-w-6xl">
-      <div className="glass grid gap-6 rounded-3xl p-6 text-sm md:grid-cols-3">
+      <div className="glass grid gap-6 p-6 text-sm md:grid-cols-3">
         <div>
           <p className="font-mono">ThinkTrim</p>
           <p className="mt-2 text-muted">{f.note}</p>

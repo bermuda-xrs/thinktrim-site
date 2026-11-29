@@ -36,7 +36,7 @@ export default function RequestForm({ lang }: { lang: Lang }) {
   }
 
   if (status === "ok")
-    return <p role="status" className="glass rounded-2xl p-6">{f.ok}</p>;
+    return <p role="status" className="glass p-6">{f.ok}</p>;
 
   const inv = (n: string) => (bad.includes(n) ? true : undefined);
   const Field = ({ n, label, children }: { n: string; label: string; children: React.ReactNode }) => (
@@ -47,7 +47,7 @@ export default function RequestForm({ lang }: { lang: Lang }) {
   );
 
   return (
-    <form onSubmit={onSubmit} className="glass space-y-5 rounded-3xl p-6 md:p-8" noValidate>
+    <form onSubmit={onSubmit} className="glass space-y-5 p-6 md:p-8" noValidate>
       {/* honeypot: hidden from people and assistive tech */}
       <div aria-hidden className="absolute -left-[9999px]">
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
