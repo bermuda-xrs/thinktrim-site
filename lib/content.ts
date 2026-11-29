@@ -2,7 +2,10 @@ export const langs = ["en", "ko"] as const;
 export type Lang = (typeof langs)[number];
 export const isLang = (s: string): s is Lang => (langs as readonly string[]).includes(s);
 
-export const GITHUB = "https://github.com/bermuda-xrs/thinktrim";
+// Results countdown: 72 hours from 2026-11-29T06:33:44Z
+export const RESULTS_DEADLINE = "2026-12-02T06:33:44Z";
+
+export const GITHUB ="https://github.com/bermuda-xrs/thinktrim";
 
 type Dict = {
   meta: { title: string; description: string };
@@ -117,7 +120,7 @@ const en: Dict = {
       { q: "Does it change my model?", a: "No. The model file and weights are never modified. ThinkTrim works on activations at runtime; turn it off and the original model is restored." },
       { q: "Which models?", a: "Local reasoning models. The first target is Qwen3.8-27B. Tell us your model in the request form." },
       { q: "What hardware do I need?", a: "Lite runs in llama.cpp. Full runs the ThinkTrim server next to your model. Exact requirements will be published once measured." },
-      { q: "When are results?", a: "Not yet. ThinkTrim is in development and nothing has been measured. We will publish benchmarks when we have them, with how they were run." },
+      { q: "When are results?", a: "Results will be done in 72 hours. We will publish them with how they were run." },
     ],
   },
   results: { label: "Results", title: "Benchmarks coming soon.", body: "In development. Results pending." },
@@ -239,7 +242,7 @@ const ko: Dict = {
       { q: "내 모델이 바뀌나요?", a: "아니요. 모델 파일과 가중치는 수정되지 않습니다. ThinkTrim은 실행 중 활성값에만 작용하며, 끄면 원래 모델로 돌아옵니다." },
       { q: "어떤 모델을 지원하나요?", a: "로컬 추론 모델입니다. 첫 대상은 Qwen3.8-27B입니다. 요청 양식에 사용하시는 모델을 알려주세요." },
       { q: "어떤 하드웨어가 필요한가요?", a: "Lite는 llama.cpp에서 동작하고, Full은 모델 옆에서 ThinkTrim 서버를 실행합니다. 정확한 요구 사양은 측정 후 공개합니다." },
-      { q: "결과는 언제 나오나요?", a: "아직 없습니다. ThinkTrim은 개발 중이며 측정된 결과가 없습니다. 벤치마크는 측정 방법과 함께 준비되는 대로 공개하겠습니다." },
+      { q: "결과는 언제 나오나요?", a: "결과는 72시간 안에 나옵니다. 측정 방법과 함께 공개하겠습니다." },
     ],
   },
   results: { label: "결과", title: "벤치마크 공개 예정.", body: "개발 중입니다. 결과 대기 중." },

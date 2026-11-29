@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GITHUB, isLang, t } from "@/lib/content";
+import Countdown from "@/components/Countdown";
+import { GITHUB, RESULTS_DEADLINE, isLang, t } from "@/lib/content";
 
 // Editorial section: narrow label rail on the left, content on the right, hairline above.
 const Section = ({ id, label, title, children }: { id?: string; label: string; title: string; children?: React.ReactNode }) => (
@@ -133,10 +134,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       <Section id="faq" label={d.faq.label} title={d.faq.title}>
         <div className="mt-10">
-          {d.faq.items.map((x) => (
+          {d.faq.items.map((x, i) => (
             <details key={x.q} className="rule group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
-                {x.q}
+                <span>
+                  {x.q}
+                  {i === d.faq.items.length - 1 && <Countdown deadline={RESULTS_DEADLINE} />}
+                </span>
                 <span aria-hidden className="mono text-muted transition-transform group-open:rotate-45">+</span>
               </summary>
               <p className="mt-3 max-w-2xl text-muted">{x.a}</p>
