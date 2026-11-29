@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Countdown from "@/components/Countdown";
-import { GITHUB, GROBLE_27B, RESULTS_DEADLINE, isLang, t } from "@/lib/content";
+import { GROBLE_27B, RESULTS_DEADLINE, isLang, t } from "@/lib/content";
 
 // Editorial section: narrow label rail on the left, content on the right, hairline above.
 const Section = ({ id, label, title, children }: { id?: string; label: string; title: string; children?: React.ReactNode }) => (
@@ -43,9 +43,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <h1 className="mt-7 text-[2rem] font-medium leading-[1.1] tracking-[-0.04em] md:text-[3.25rem]">{d.hero.title}</h1>
           <p className="mt-6 max-w-xl text-lg text-muted">{d.hero.sub}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href={`/${lang}/request`} className="btn btn-solid">{d.hero.cta}</Link>
-            <a href={GITHUB} className="btn glass">{d.hero.gh}</a>
-          </div>
+            <Link href={`/${lang}/request`} className="btn btn-solid">{d.hero.cta}</Link>          </div>
         </div>
 
         <figure className="glass" aria-label={d.trace.note}>

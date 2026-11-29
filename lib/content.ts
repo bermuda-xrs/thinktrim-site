@@ -8,13 +8,12 @@ export const RESULTS_DEADLINE = "2026-12-02T06:33:44Z";
 // Public Groble product page for the 27B tune (override with GROBLE_URL_27B)
 export const GROBLE_27B = process.env.GROBLE_URL_27B ?? "https://www.groble.im/products/5c5TtU";
 
-export const GITHUB ="https://github.com/bermuda-xrs/thinktrim";
 
 type Dict = {
   meta: { title: string; description: string };
   nav: { how: string; tiers: string; service: string; faq: string; request: string };
   badge: string;
-  hero: { title: string; sub: string; cta: string; gh: string };
+  hero: { title: string; sub: string; cta: string };
   trace: {
     q: string; without: string; with: string; note: string;
     tags: { a: string; r: string; s: string };
@@ -56,7 +55,6 @@ const en: Dict = {
     title: "Shorter thinking for local reasoning models.",
     sub: "ThinkTrim adjusts a model's internal activations at runtime so it stops re-checking answers it already has. No retraining. The weights are never changed.",
     cta: "Request a tune",
-    gh: "GitHub",
   },
   trace: {
     q: "What is 17 × 24?",
@@ -180,7 +178,6 @@ const ko: Dict = {
     title: "로컬 추론 모델의 생각을 더 짧게.",
     sub: "ThinkTrim은 실행 중에 모델 내부 활성값을 조정해, 이미 찾은 답을 다시 검토하는 일을 줄입니다. 재학습 없이, 가중치는 바꾸지 않습니다.",
     cta: "튜닝 요청",
-    gh: "GitHub",
   },
   trace: {
     q: "17 × 24는 얼마인가?",

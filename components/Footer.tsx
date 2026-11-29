@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GITHUB, Lang, t } from "@/lib/content";
+import { Lang, t } from "@/lib/content";
 
 export default function Footer({ lang }: { lang: Lang }) {
   const f = t(lang).footer;
@@ -14,7 +14,6 @@ export default function Footer({ lang }: { lang: Lang }) {
         <div className="space-y-2">
           <p className="font-mono text-sm text-muted">{f.contact}</p>
           <p>{email ? <a className="underline underline-offset-4" href={`mailto:${email}`}>{email}</a> : f.todoEmail}</p>
-          <p><a className="underline underline-offset-4" href={GITHUB}>GitHub</a></p>
           <p className="text-muted">{f.business}: {f.todoBiz}</p>
         </div>
         <ul className="space-y-2">
