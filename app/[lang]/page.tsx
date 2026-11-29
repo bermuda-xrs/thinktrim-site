@@ -99,13 +99,22 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </Section>
 
       <Section label={d.endless.label} title={d.endless.title}>
-        <div className="glass mt-8 max-w-2xl p-6 md:p-8">
-          <p className="text-muted">{d.endless.body}</p>
+        <div className="glass mt-8 max-w-2xl">
+          <div className="titlebar mono" aria-hidden>
+            <span className="dot" /><span className="dot" /><span className="dot" />
+            <span className="ml-3">thinktrim endless</span>
+          </div>
+          <p className="p-6 text-muted md:p-8">{d.endless.body}</p>
         </div>
       </Section>
 
       <Section id="service" label={d.service.label} title={d.service.title}>
-        <div className="glass mt-10 grid gap-8 p-6 md:grid-cols-2 md:p-10">
+        <div className="glass mt-10">
+          <div className="titlebar mono" aria-hidden>
+            <span className="dot" /><span className="dot" /><span className="dot" />
+            <span className="ml-3">thinktrim tune</span>
+          </div>
+          <div className="grid gap-8 p-6 md:grid-cols-2 md:p-10">
           <div>
             <h3 className="font-medium">{d.service.sendTitle}</h3>
             <ul className="mt-4 space-y-3 text-muted">{d.service.send.map((s) => <li key={s}>{s}</li>)}</ul>
@@ -117,6 +126,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="rule flex flex-wrap items-center justify-between gap-4 pt-6 md:col-span-2">
             <p className="mono">{d.service.price}</p>
             <Link href={`/${lang}/request`} className="btn btn-solid">{d.service.cta}</Link>
+          </div>
           </div>
         </div>
       </Section>
