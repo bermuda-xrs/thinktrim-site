@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 
-const TIERS = ["lite", "full", "baked", "unsure"];
+const TIERS = ["full", "baked", "unsure"];
 const MAX = { name: 100, email: 200, model: 150, modelUrl: 300, size: 40, useCase: 1500, message: 3000 };
 
 // ponytail: in-memory per-instance limiter (resets on cold start, not shared across instances).

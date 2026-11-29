@@ -97,7 +97,6 @@ const en: Dict = {
     label: "Tiers",
     title: "Pick how deep it goes.",
     items: [
-      { name: "Lite", tag: "llama.cpp", d: "A control vector loaded by llama.cpp. Simplest to run; fewer features." },
       { name: "Full", tag: "ThinkTrim server", d: "The ThinkTrim server with an OpenAI-compatible API. Boundary-aware steering, difficulty scaling and early exit." },
       { name: "Baked", tag: "Planned", d: "An edited model file with the changes built in. Planned, not available yet." },
     ],
@@ -127,7 +126,7 @@ const en: Dict = {
     items: [
       { q: "Does it change my model?", a: "No. The model file and weights are never modified. ThinkTrim works on activations at runtime; turn it off and the original model is restored." },
       { q: "Which models?", a: "Local reasoning models. The first target is Qwen3.8-27B. Tell us your model in the request form." },
-      { q: "What hardware do I need?", a: "Lite runs in llama.cpp. Full runs the ThinkTrim server next to your model. Exact requirements will be published once measured." },
+      { q: "What hardware do I need?", a: "Full runs the ThinkTrim server next to your model. Exact requirements will be published once measured." },
       { q: "When are results?", a: "Results will be done in 72 hours. We will publish them with how they were run." },
     ],
   },
@@ -148,7 +147,6 @@ const en: Dict = {
     useCase: "Use case",
     tier: "Preferred tier",
     tierOpts: [
-      { v: "lite", l: "Lite (llama.cpp control vector)" },
       { v: "full", l: "Full (ThinkTrim server)" },
       { v: "baked", l: "Baked (planned)" },
       { v: "unsure", l: "Not sure yet" },
@@ -223,7 +221,6 @@ const ko: Dict = {
     label: "단계",
     title: "적용 깊이를 고르세요.",
     items: [
-      { name: "Lite", tag: "llama.cpp", d: "llama.cpp에서 불러오는 컨트롤 벡터. 가장 간단하지만 기능은 적습니다." },
       { name: "Full", tag: "ThinkTrim 서버", d: "OpenAI 호환 API를 제공하는 ThinkTrim 서버. 경계 인식 조정, 난이도별 세기, 조기 종료를 지원합니다." },
       { name: "Baked", tag: "계획 중", d: "변경 사항을 반영한 수정된 모델 파일. 계획 단계이며 아직 제공되지 않습니다." },
     ],
@@ -253,7 +250,7 @@ const ko: Dict = {
     items: [
       { q: "내 모델이 바뀌나요?", a: "아니요. 모델 파일과 가중치는 수정되지 않습니다. ThinkTrim은 실행 중 활성값에만 작용하며, 끄면 원래 모델로 돌아옵니다." },
       { q: "어떤 모델을 지원하나요?", a: "로컬 추론 모델입니다. 첫 대상은 Qwen3.8-27B입니다. 요청 양식에 사용하시는 모델을 알려주세요." },
-      { q: "어떤 하드웨어가 필요한가요?", a: "Lite는 llama.cpp에서 동작하고, Full은 모델 옆에서 ThinkTrim 서버를 실행합니다. 정확한 요구 사양은 측정 후 공개합니다." },
+      { q: "어떤 하드웨어가 필요한가요?", a: "Full은 모델 옆에서 ThinkTrim 서버를 실행합니다. 정확한 요구 사양은 측정 후 공개합니다." },
       { q: "결과는 언제 나오나요?", a: "결과는 72시간 안에 나옵니다. 측정 방법과 함께 공개하겠습니다." },
     ],
   },
@@ -274,7 +271,6 @@ const ko: Dict = {
     useCase: "사용 목적",
     tier: "희망 단계",
     tierOpts: [
-      { v: "lite", l: "Lite (llama.cpp 컨트롤 벡터)" },
       { v: "full", l: "Full (ThinkTrim 서버)" },
       { v: "baked", l: "Baked (계획 중)" },
       { v: "unsure", l: "아직 모르겠음" },
