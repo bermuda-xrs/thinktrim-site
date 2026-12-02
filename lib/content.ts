@@ -3,8 +3,8 @@ export type Lang = (typeof langs)[number];
 export const isLang = (s: string): s is Lang => (langs as readonly string[]).includes(s);
 
 
-// Public Groble product page for the 27B tune (override with GROBLE_URL_27B)
-export const GROBLE_27B = process.env.GROBLE_URL_27B ?? "https://www.groble.im/products/5c5TtU";
+// Public Groble product page for the tuning service (override with GROBLE_URL_TUNE)
+export const GROBLE_TUNE = process.env.GROBLE_URL_TUNE ?? "https://www.groble.im/products/5c5TtU";
 
 
 type Dict = {
@@ -25,7 +25,7 @@ type Dict = {
   service: {
     label: string; title: string; sendTitle: string; send: string[];
     getTitle: string; get: string[]; cta: string;
-    price: { m27: string; a27: string; pay: string; m128: string; soon: string; note: string };
+    price: { items: { name: string; amount: string; buy: boolean }[]; pay: string; soon: string; note: string };
   };
   faq: { label: string; title: string; items: { q: string; a: string }[] };
   results: { label: string; title: string; body: string };
@@ -110,9 +110,13 @@ const en: Dict = {
     getTitle: "What you get",
     get: ["A model pack: a small file with steering vectors, probes and presets", "A report card for the tuned model"],
     price: {
-      m27: "27B model", a27: "₩29,900", pay: "Pay with Groble",
-      m128: "128B model", soon: "Coming soon",
-      note: "Send a request first so we can confirm your model, then pay.",
+      items: [
+        { name: "Buy an already tuned model: Qwen3.8-27B-ThinkTrim", amount: "₩29,000", buy: false },
+        { name: "Request a tune (~27B)", amount: "₩29,000", buy: true },
+        { name: "Request a tune (~128B)", amount: "₩39,000", buy: true },
+      ],
+      pay: "Pay with Groble", soon: "Coming soon",
+      note: "For a tune, send a request first so we can confirm your model, then pay.",
     },
     cta: "Request a tune",
   },
@@ -233,9 +237,13 @@ const ko: Dict = {
     getTitle: "받으실 것",
     get: ["모델 팩: 조정 벡터, 프로브, 프리셋이 담긴 작은 파일", "튜닝된 모델의 성적표(리포트 카드)"],
     price: {
-      m27: "27B 모델", a27: "₩29,900", pay: "그로블에서 결제",
-      m128: "128B 모델", soon: "출시 예정",
-      note: "먼저 요청을 보내 주시면 모델을 확인한 뒤 결제하시면 됩니다.",
+      items: [
+        { name: "튜닝 완료 모델 구매: Qwen3.8-27B-ThinkTrim", amount: "₩29,000", buy: false },
+        { name: "튜닝 요청 (~27B)", amount: "₩29,000", buy: true },
+        { name: "튜닝 요청 (~128B)", amount: "₩39,000", buy: true },
+      ],
+      pay: "그로블에서 결제", soon: "출시 예정",
+      note: "튜닝은 먼저 요청을 보내 주시면 모델을 확인한 뒤 결제하시면 됩니다.",
     },
     cta: "튜닝 요청",
   },

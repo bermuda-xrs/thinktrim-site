@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GROBLE_27B, isLang, t } from "@/lib/content";
+import { GROBLE_TUNE, isLang, t } from "@/lib/content";
 
 // Editorial section: narrow label rail on the left, content on the right, hairline above.
 const Section = ({ id, label, title, children }: { id?: string; label: string; title: string; children?: React.ReactNode }) => (
@@ -122,19 +122,19 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <ul className="mt-4 space-y-3 text-muted">{d.service.get.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
           <div className="rule pt-6 md:col-span-2">
-            <div className="mono flex flex-wrap items-center justify-between gap-4 py-3">
-              <span>{d.service.price.m27}</span>
-              <span className="flex flex-wrap items-center gap-4">
-                <span>{d.service.price.a27}</span>
-                <a href={GROBLE_27B} target="_blank" rel="noopener noreferrer" className="btn btn-solid">{d.service.price.pay}</a>
-              </span>
-            </div>
-            <div className="rule mono flex flex-wrap items-center justify-between gap-4 py-3 text-muted">
-              <span>{d.service.price.m128}</span>
-              <span className="text-right">
-                {d.service.price.soon}
-              </span>
-            </div>
+            {d.service.price.items.map((x, i) => (
+              <div key={x.name} className={`mono flex flex-wrap items-center justify-between gap-4 py-3 ${i ? "rule" : ""} ${x.buy ? "" : "text-muted"}`}>
+                <span>{x.name}</span>
+                <span className="flex flex-wrap items-center gap-4">
+                  <span>{x.amount}</span>
+                  {x.buy ? (
+                    <a href={GROBLE_TUNE} target="_blank" rel="noopener noreferrer" className="btn btn-solid">{d.service.price.pay}</a>
+                  ) : (
+                    <span className="border border-white/30 px-3 py-2 text-sm">{d.service.price.soon}</span>
+                  )}
+                </span>
+              </div>
+            ))}
             <p className="rule pt-4 text-sm text-muted">{d.service.price.note}</p>
             <div className="mt-4">
               <Link href={`/${lang}/request`} className="btn glass">{d.service.cta}</Link>
