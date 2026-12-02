@@ -162,7 +162,7 @@ const en: Dict = {
   legal: {
     privacy: { title: "Privacy Policy", body: "Placeholder. This page will describe what the request form collects (name, email, model details, message), how it is used, and how to ask for deletion." },
     terms: { title: "Terms of Service", body: "Placeholder. This page will describe the tuning service, the rights confirmation for shared models, delivery of the model pack and report card, and liability." },
-    refund: { title: "Refund Policy", body: "Placeholder. This page will describe when a tuning fee can be refunded." },
+    refund: { title: "Refund Policy", body: "Tuning service: full refund before tuning starts. No refund after the model pack has been delivered." },
   },
   legalTodo: "TODO: this page is a placeholder and must be written (and legally reviewed) before launch.",
   skip: "Skip to content",
@@ -289,7 +289,7 @@ const ko: Dict = {
   legal: {
     privacy: { title: "개인정보처리방침", body: "임시 페이지입니다. 요청 양식이 수집하는 정보(이름, 이메일, 모델 정보, 메시지), 이용 목적, 삭제 요청 방법을 안내할 예정입니다." },
     terms: { title: "이용약관", body: "임시 페이지입니다. 튜닝 서비스, 공유 모델에 대한 권리 확인, 모델 팩과 리포트 카드 제공, 책임 범위를 안내할 예정입니다." },
-    refund: { title: "환불 정책", body: "임시 페이지입니다. 튜닝 비용을 환불받을 수 있는 경우를 안내할 예정입니다." },
+    refund: { title: "환불 정책", body: "튜닝 서비스: 튜닝 시작 전에는 전액 환불, 모델 팩 전달 후에는 환불 불가." },
   },
   legalTodo: "TODO: 이 페이지는 임시이며, 출시 전에 작성 및 법률 검토가 필요합니다.",
   skip: "본문으로 건너뛰기",
