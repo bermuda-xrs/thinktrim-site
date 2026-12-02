@@ -148,7 +148,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <div className="mt-10">
           {d.faq.items.map((x, i) => (
             <details key={x.q} className="rule group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
                 <span>
                   {x.q}
                 </span>

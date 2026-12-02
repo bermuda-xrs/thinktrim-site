@@ -32,8 +32,8 @@ type Dict = {
   footer: { contact: string; business: string; todoEmail: string; todoBiz: string; note: string };
   form: {
     title: string; sub: string; name: string; email: string; model: string; modelUrl: string;
-    size: string; sizeHint: string; rights: string; useCase: string; tier: string;
-    tierOpts: { v: string; l: string }[]; message: string; submit: string; sending: string;
+    size: string; sizeOpts: { v: string; l: string }[]; rights: string; useCase: string;
+    consent: string; consentDetail: string; consentLink: string; message: string; submit: string; sending: string;
     ok: string; err: string; rate: string; invalid: string; back: string;
   };
   legal: Record<"privacy" | "terms" | "refund", { title: string }>;
@@ -51,7 +51,7 @@ const en: Dict = {
   badge: "In development",
   hero: {
     title: "Shorter thinking for local reasoning models.",
-    sub: "ThinkTrim adjusts a model's internal activations at runtime so it stops re-checking answers it already has. No retraining. The weights are never changed.",
+    sub: "ThinkTrim is being built to adjust a model's internal activations at runtime, so it stops re-checking answers it already has. No retraining. The weights are never changed.",
     cta: "Request a tune",
   },
   trace: {
@@ -140,20 +140,21 @@ const en: Dict = {
   },
   form: {
     title: "Request a tune",
-    sub: "Tell us about your model. We reply with a quote; payment happens after the quote.",
+    sub: "Tell us about your model. We check it and reply by email; you pay after that.",
     name: "Name", email: "Email", model: "Model name", modelUrl: "Model link",
-    size: "Model size", sizeHint: "e.g. 27B",
+    size: "Model size",
+    sizeOpts: [
+      { v: "27B", l: "~27B (₩29,000)" },
+      { v: "128B", l: "~128B (₩39,000)" },
+    ],
     rights: "I have the right to share this model",
     useCase: "Use case",
-    tier: "Preferred tier",
-    tierOpts: [
-      { v: "full", l: "Full (ThinkTrim server)" },
-      { v: "baked", l: "Baked (planned)" },
-      { v: "unsure", l: "Not sure yet" },
-    ],
+    consent: "I agree to the collection and use of my personal information.",
+    consentDetail: "Collected: the fields in this form. Purpose: checking your model, replying and delivering the tune. Retention: [TODO]. You may refuse, but then we cannot take your request.",
+    consentLink: "Privacy policy",
     message: "Message (optional)",
     submit: "Send request", sending: "Sending…",
-    ok: "Request received. We will reply by email with a quote.",
+    ok: "Request received. We will check your model and reply by email.",
     err: "Something went wrong. Please try again later.",
     rate: "Too many requests. Please wait a few minutes.",
     invalid: "Please check the highlighted fields.",
@@ -178,7 +179,7 @@ const ko: Dict = {
   badge: "개발 중",
   hero: {
     title: "로컬 추론 모델의 생각을 더 짧게.",
-    sub: "ThinkTrim은 실행 중에 모델 내부 활성값을 조정해, 이미 찾은 답을 다시 검토하는 일을 줄입니다. 재학습 없이, 가중치는 바꾸지 않습니다.",
+    sub: "ThinkTrim은 실행 중에 모델 내부 활성값을 조정해, 이미 찾은 답을 다시 검토하는 일을 줄이는 것을 목표로 합니다. 재학습 없이, 가중치는 바꾸지 않습니다.",
     cta: "튜닝 요청",
   },
   trace: {
@@ -267,20 +268,21 @@ const ko: Dict = {
   },
   form: {
     title: "튜닝 요청",
-    sub: "모델에 대해 알려주세요. 견적을 이메일로 보내드리며, 결제는 견적 이후에 진행됩니다.",
+    sub: "모델에 대해 알려주세요. 모델을 확인한 뒤 이메일로 회신드리며, 결제는 그 후에 진행합니다.",
     name: "이름", email: "이메일", model: "모델 이름", modelUrl: "모델 링크",
-    size: "모델 크기", sizeHint: "예: 27B",
+    size: "모델 크기",
+    sizeOpts: [
+      { v: "27B", l: "~27B (29,000원)" },
+      { v: "128B", l: "~128B (39,000원)" },
+    ],
     rights: "이 모델을 공유할 권리가 있습니다",
     useCase: "사용 목적",
-    tier: "희망 단계",
-    tierOpts: [
-      { v: "full", l: "Full (ThinkTrim 서버)" },
-      { v: "baked", l: "Baked (계획 중)" },
-      { v: "unsure", l: "아직 모르겠음" },
-    ],
+    consent: "개인정보 수집·이용에 동의합니다.",
+    consentDetail: "수집 항목: 이 양식의 입력 항목. 목적: 모델 확인, 회신, 튜닝 결과 전달. 보유 기간: [TODO]. 동의를 거부할 수 있으며, 거부하면 요청을 접수할 수 없습니다.",
+    consentLink: "개인정보처리방침",
     message: "메시지 (선택)",
     submit: "요청 보내기", sending: "보내는 중…",
-    ok: "요청이 접수되었습니다. 이메일로 견적을 보내드리겠습니다.",
+    ok: "요청이 접수되었습니다. 모델을 확인한 뒤 이메일로 회신드리겠습니다.",
     err: "문제가 발생했습니다. 잠시 후 다시 시도해 주세요.",
     rate: "요청이 너무 많습니다. 몇 분 후 다시 시도해 주세요.",
     invalid: "표시된 항목을 확인해 주세요.",

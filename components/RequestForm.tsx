@@ -17,6 +17,7 @@ export default function RequestForm({ lang }: { lang: Lang }) {
     const fd = new FormData(e.currentTarget);
     const body = Object.fromEntries(fd.entries());
     body.rights = fd.get("rights") ? "yes" : "";
+    body.consent = fd.get("consent") ? "yes" : "";
     try {
       const r = await fetch("/api/request", {
         method: "POST",
@@ -57,10 +58,9 @@ export default function RequestForm({ lang }: { lang: Lang }) {
         <Field n="email" label={f.email}><input id="email" name="email" type="email" required maxLength={200} autoComplete="email" className="field" aria-invalid={inv("email")} /></Field>
         <Field n="model" label={f.model}><input id="model" name="model" required maxLength={150} className="field" aria-invalid={inv("model")} /></Field>
         <Field n="modelUrl" label={f.modelUrl}><input id="modelUrl" name="modelUrl" type="url" required maxLength={300} placeholder="https://" className="field" aria-invalid={inv("modelUrl")} /></Field>
-        <Field n="size" label={f.size}><input id="size" name="size" required maxLength={40} placeholder={f.sizeHint} className="field" aria-invalid={inv("size")} /></Field>
-        <Field n="tier" label={f.tier}>
-          <select id="tier" name="tier" className="field" defaultValue="unsure">
-            {f.tierOpts.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
+        <Field n="size" label={f.size}>
+          <select id="size" name="size" required className="field" defaultValue="27B" aria-invalid={inv("size")}>
+            {f.sizeOpts.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
           </select>
         </Field>
       </div>
@@ -70,6 +70,16 @@ export default function RequestForm({ lang }: { lang: Lang }) {
         <input type="checkbox" name="rights" required className="mt-1 h-5 w-5 accent-white" aria-invalid={inv("rights")} />
         <span>{f.rights}</span>
       </label>
+      <div>
+        <label className="flex items-start gap-3 text-sm">
+          <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 accent-white" aria-invalid={inv("consent")} aria-describedby="consent-detail" />
+          <span>{f.consent}</span>
+        </label>
+        <p id="consent-detail" className="mt-2 pl-8 text-sm text-muted">
+          {f.consentDetail}{" "}
+          <a className="text-fg underline underline-offset-4" href={`/${lang}/privacy`} target="_blank">{f.consentLink}</a>
+        </p>
+      </div>
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={status === "sending"} className="btn btn-solid disabled:opacity-60">
           {status === "sending" ? f.sending : f.submit}

@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 
-const TIERS = ["full", "baked", "unsure"];
-const MAX = { name: 100, email: 200, model: 150, modelUrl: 300, size: 40, useCase: 1500, message: 3000 };
+const SIZES = ["27B", "128B"];
+const MAX = { name: 100, email: 200, model: 150, modelUrl: 300, useCase: 1500, message: 3000 };
 
 // ponytail: in-memory per-instance limiter (resets on cold start, not shared across instances).
 // Swap for Upstash/Vercel KV if abuse shows up.
@@ -35,12 +35,12 @@ export async function POST(req: Request) {
 
   const d = {
     name: str(raw.name), email: str(raw.email), model: str(raw.model), modelUrl: str(raw.modelUrl),
-    size: str(raw.size), tier: str(raw.tier), useCase: str(raw.useCase), message: str(raw.message),
-    rights: str(raw.rights),
+    size: str(raw.size), useCase: str(raw.useCase), message: str(raw.message),
+    rights: str(raw.rights), consent: str(raw.consent),
   };
 
   const fields: string[] = [];
-  for (const k of ["name", "email", "model", "modelUrl", "size", "useCase"] as const)
+  for (const k of ["name", "email", "model", "modelUrl", "useCase"] as const)
     if (!d[k] || d[k].length > MAX[k]) fields.push(k);
   if (d.message.length > MAX.message) fields.push("message");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) && !fields.includes("email")) fields.push("email");
@@ -50,8 +50,9 @@ export async function POST(req: Request) {
   } catch {
     if (!fields.includes("modelUrl")) fields.push("modelUrl");
   }
-  if (!TIERS.includes(d.tier)) fields.push("tier");
+  if (!SIZES.includes(d.size)) fields.push("size");
   if (d.rights !== "yes") fields.push("rights");
+  if (d.consent !== "yes") fields.push("consent");
   if (fields.length) return Response.json({ error: "invalid", fields }, { status: 400 });
 
   const key = process.env.RESEND_API_KEY;
@@ -60,7 +61,7 @@ export async function POST(req: Request) {
 
   const text = [
     `Name: ${d.name}`, `Email: ${d.email}`, `Model: ${d.model}`, `Link: ${d.modelUrl}`,
-    `Size: ${d.size}`, `Tier: ${d.tier}`, `Rights confirmed: yes`, "", "Use case:", d.useCase, "", "Message:", d.message || "(none)",
+    `Size: ${d.size}`, `Rights confirmed: yes`, `Privacy consent: yes (${new Date().toISOString()})`, "", "Use case:", d.useCase, "", "Message:", d.message || "(none)",
   ].join("\n");
 
   const { error } = await new Resend(key).emails.send({

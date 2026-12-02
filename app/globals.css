@@ -185,3 +185,14 @@ h1, h2, h3 {
     display: none;
   }
 }
+
+/* Narrow phones: keep the nav button on one line */
+@media (max-width: 380px) {
+  nav .btn {
+    padding: 0 0.6rem;
+    font-size: 0.8rem;
+  }
+  nav .btn::before {
+    display: none;
+  }
+}
