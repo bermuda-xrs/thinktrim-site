@@ -36,7 +36,7 @@ type Dict = {
     tierOpts: { v: string; l: string }[]; message: string; submit: string; sending: string;
     ok: string; err: string; rate: string; invalid: string; back: string;
   };
-  legal: Record<"privacy" | "terms" | "refund", { title: string; body: string }>;
+  legal: Record<"privacy" | "terms" | "refund", { title: string }>;
   legalTodo: string;
   skip: string;
 };
@@ -116,7 +116,7 @@ const en: Dict = {
         { name: "Request a tune (~128B)", amount: "₩39,000", buy: true },
       ],
       pay: "Pay with Groble", soon: "Coming soon",
-      note: "For a tune, send a request first so we can confirm your model, then pay.",
+      note: "For a tune, send a request first so we can confirm your model, then pay. Full refund before tuning starts; no refund after the model pack is delivered.",
     },
     cta: "Request a tune",
   },
@@ -160,11 +160,11 @@ const en: Dict = {
     back: "Back to home",
   },
   legal: {
-    privacy: { title: "Privacy Policy", body: "Placeholder. This page will describe what the request form collects (name, email, model details, message), how it is used, and how to ask for deletion." },
-    terms: { title: "Terms of Service", body: "Placeholder. This page will describe the tuning service, the rights confirmation for shared models, delivery of the model pack and report card, and liability." },
-    refund: { title: "Refund Policy", body: "Tuning service: full refund before tuning starts. No refund after the model pack has been delivered." },
+    privacy: { title: "Privacy Policy" },
+    terms: { title: "Terms of Service" },
+    refund: { title: "Refund Policy" },
   },
-  legalTodo: "TODO: this page is a placeholder and must be written (and legally reviewed) before launch.",
+  legalTodo: "DRAFT, not legally reviewed. Every [TODO] must be filled in before launch.",
   skip: "Skip to content",
 };
 
@@ -243,7 +243,7 @@ const ko: Dict = {
         { name: "튜닝 요청 (~128B)", amount: "₩39,000", buy: true },
       ],
       pay: "그로블에서 결제", soon: "출시 예정",
-      note: "튜닝은 먼저 요청을 보내 주시면 모델을 확인한 뒤 결제하시면 됩니다.",
+      note: "튜닝은 먼저 요청을 보내 주시면 모델을 확인한 뒤 결제하시면 됩니다. 튜닝 시작 전에는 전액 환불, 모델 팩 전달 후에는 환불되지 않습니다.",
     },
     cta: "튜닝 요청",
   },
@@ -287,11 +287,11 @@ const ko: Dict = {
     back: "홈으로",
   },
   legal: {
-    privacy: { title: "개인정보처리방침", body: "임시 페이지입니다. 요청 양식이 수집하는 정보(이름, 이메일, 모델 정보, 메시지), 이용 목적, 삭제 요청 방법을 안내할 예정입니다." },
-    terms: { title: "이용약관", body: "임시 페이지입니다. 튜닝 서비스, 공유 모델에 대한 권리 확인, 모델 팩과 리포트 카드 제공, 책임 범위를 안내할 예정입니다." },
-    refund: { title: "환불 정책", body: "튜닝 서비스: 튜닝 시작 전에는 전액 환불, 모델 팩 전달 후에는 환불 불가." },
+    privacy: { title: "개인정보처리방침" },
+    terms: { title: "이용약관" },
+    refund: { title: "환불 정책" },
   },
-  legalTodo: "TODO: 이 페이지는 임시이며, 출시 전에 작성 및 법률 검토가 필요합니다.",
+  legalTodo: "초안이며 법률 검토 전입니다. 출시 전에 모든 [TODO]를 채워야 합니다.",
   skip: "본문으로 건너뛰기",
 };
 
