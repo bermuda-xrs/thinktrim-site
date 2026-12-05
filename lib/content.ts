@@ -25,7 +25,6 @@ type Dict = {
   endless: { label: string; title: string; body: string };
   get: { label: string; title: string; body: string; price: string; buy: string; soon: string };
   faq: { label: string; title: string; items: { q: string; a: string }[] };
-  results: { label: string; title: string; body: string };
   footer: { contact: string; business: string; todoEmail: string; todoBiz: string; note: string };
   legal: Record<"privacy" | "terms" | "refund", { title: string }>;
   legalTodo: string;
@@ -36,10 +35,10 @@ type Dict = {
 const en: Dict = {
   meta: {
     title: "ThinkTrim — shorter thinking for local reasoning models",
-    description: "ThinkTrim is a Windows app designed to shorten the thinking of Qwen reasoning models, without retraining them. In development.",
+    description: "ThinkTrim is a Windows app designed to shorten the thinking of Qwen reasoning models, without retraining them. Alpha release.",
   },
   nav: { how: "How it works", editions: "Editions", app: "App", faq: "FAQ", get: "Get the app" },
-  badge: "In development",
+  badge: "Alpha",
   hero: {
     title: "Shorter thinking for local reasoning models.",
     sub: "ThinkTrim is a Windows app designed to nudge a Qwen reasoning model so it re-checks less. No retraining. Runs on your computer, or on a cloud GPU you rent.",
@@ -49,7 +48,7 @@ const en: Dict = {
     q: "What is 17 × 24?",
     without: "Without ThinkTrim",
     with: "With ThinkTrim",
-    note: "Illustration of the intended behaviour. Not a measurement.",
+    note: "Illustration of the intended behaviour.",
     tags: { a: "answer", r: "re-check", s: "exit" },
     before: [
       { k: "a", t: "17 × 24 = 408." },
@@ -90,7 +89,7 @@ const en: Dict = {
       { name: "Full Lite", tag: "Paragraph breaks", d: "Nudges at paragraph breaks while the model thinks, and is designed to stop thinking once the answer looks settled." },
       { name: "Full", tag: "Per question", d: "Full Lite, plus a nudge strength set for each question." },
     ],
-    note: "Lite, Full Lite and Full leave the weights unchanged. Baked editions make an edited copy. No performance figures yet for any edition.",
+    note: "Lite, Full Lite and Full leave the weights unchanged. Baked editions make an edited copy.",
   },
   app: {
     label: "App",
@@ -134,16 +133,14 @@ const en: Dict = {
       { q: "Which models?", a: "Qwen reasoning models only. Qwen models are licensed under Apache 2.0 and are not made or endorsed by us." },
       { q: "Is it free if it is open source?", a: "The source code is MIT-licensed. The purchase is for the ready-made Windows app." },
       { q: "Are ready-made model packs included?", a: "No. You prepare an edition in the app. A prepared edition can be saved as one .ttpack file and loaded on another computer; Full packs also need the engine." },
-      { q: "How much faster is it?", a: "We don't know yet. ThinkTrim is in development and no performance figures have been published." },
     ],
   },
-  results: { label: "Results", title: "Benchmarks coming soon.", body: "In development. Results pending." },
   footer: {
     contact: "Contact",
     business: "Business information",
     todoEmail: "TODO: contact email",
     todoBiz: "TODO: business information",
-    note: "ThinkTrim is a working name. In development. Results pending.",
+    note: "ThinkTrim alpha release.",
   },
   legal: {
     privacy: { title: "Privacy Policy" },
@@ -158,10 +155,10 @@ const en: Dict = {
 const ko: Dict = {
   meta: {
     title: "ThinkTrim — 로컬 추론 모델의 생각을 짧게",
-    description: "ThinkTrim은 재학습 없이 Qwen 추론 모델의 생각을 짧게 만들도록 설계한 Windows 앱입니다. 개발 중입니다.",
+    description: "ThinkTrim은 재학습 없이 Qwen 추론 모델의 생각을 짧게 만들도록 설계한 Windows 앱입니다. 알파 버전입니다.",
   },
   nav: { how: "작동 방식", editions: "에디션", app: "앱", faq: "FAQ", get: "앱 받기" },
-  badge: "개발 중",
+  badge: "알파",
   hero: {
     title: "로컬 추론 모델의 생각을 더 짧게.",
     sub: "ThinkTrim은 Qwen 추론 모델이 재확인을 덜 하도록 유도하게 설계한 Windows 앱입니다. 재학습 없이, 내 컴퓨터나 직접 빌린 클라우드 GPU에서 실행합니다.",
@@ -171,7 +168,7 @@ const ko: Dict = {
     q: "17 × 24는 얼마인가?",
     without: "ThinkTrim 없이",
     with: "ThinkTrim 적용",
-    note: "의도한 동작을 보여주는 예시이며 측정값이 아닙니다.",
+    note: "의도한 동작을 보여주는 예시입니다.",
     tags: { a: "답", r: "재확인", s: "종료" },
     before: [
       { k: "a", t: "17 × 24 = 408." },
@@ -212,7 +209,7 @@ const ko: Dict = {
       { name: "Full Lite", tag: "문단 경계", d: "생각 중 문단이 바뀌는 지점에서 조정하고, 답이 확정된 것으로 보이면 생각을 멈추도록 설계했습니다." },
       { name: "Full", tag: "질문별 세기", d: "Full Lite에 더해, 질문마다 조정 세기를 정합니다." },
     ],
-    note: "Lite, Full Lite, Full은 가중치를 바꾸지 않습니다. Baked 계열은 수정된 사본을 만듭니다. 어떤 에디션도 아직 성능 수치가 없습니다.",
+    note: "Lite, Full Lite, Full은 가중치를 바꾸지 않습니다. Baked 계열은 수정된 사본을 만듭니다.",
   },
   app: {
     label: "앱",
@@ -256,16 +253,14 @@ const ko: Dict = {
       { q: "어떤 모델을 지원하나요?", a: "Qwen 추론 모델만 지원합니다. Qwen 모델은 Apache 2.0 라이선스이며, 저희가 만들었거나 Qwen 측이 보증하는 것이 아닙니다." },
       { q: "오픈 소스인데 왜 유료인가요?", a: "소스 코드는 MIT 라이선스입니다. 구매 대상은 바로 쓸 수 있게 만든 Windows 앱입니다." },
       { q: "완성된 모델 팩이 들어 있나요?", a: "아니요. 앱에서 에디션을 직접 준비합니다. 준비한 에디션은 .ttpack 파일 하나로 저장해 다른 컴퓨터에서 불러올 수 있으며, Full 팩은 엔진도 필요합니다." },
-      { q: "얼마나 빨라지나요?", a: "아직 알 수 없습니다. ThinkTrim은 개발 중이며 공개한 성능 수치가 없습니다." },
     ],
   },
-  results: { label: "결과", title: "벤치마크 공개 예정.", body: "개발 중입니다. 결과 대기 중." },
   footer: {
     contact: "문의",
     business: "사업자 정보",
     todoEmail: "TODO: 연락처 이메일",
     todoBiz: "TODO: 사업자 정보",
-    note: "ThinkTrim은 가칭입니다. 개발 중이며 결과 대기 중입니다.",
+    note: "ThinkTrim 알파 버전.",
   },
   legal: {
     privacy: { title: "개인정보처리방침" },

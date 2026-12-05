@@ -38,7 +38,7 @@ export const legal: Record<Lang, Record<Page, Section[]>> = {
       { h: "제1조 (목적)", p: ["이 약관은 ThinkTrim 앱 구매와 이용 조건과 운영자와 이용자의 권리·의무를 정합니다."] },
       { h: "제2조 (사업자 정보)", p: ["[TODO: 상호, 대표자, 사업자등록번호, 통신판매업 신고번호, 주소, 전화, 이메일]"] },
       { h: "제3조 (상품)", p: [
-        "ThinkTrim은 개발 중이며 측정된 성능 결과는 아직 없습니다.",
+        "ThinkTrim은 알파 버전입니다.",
         "판매 상품은 Windows용 ThinkTrim 설치 파일입니다. 설치 파일은 코드 서명이 되어 있지 않습니다. 완성된 모델 팩은 포함하지 않습니다.",
       ] },
       { h: "제4조 (구매)", p: ["결제는 그로블에서 진행합니다. 가격: 29,000원."] },
@@ -90,7 +90,7 @@ export const legal: Record<Lang, Record<Page, Section[]>> = {
       { h: "1. Purpose", p: ["These terms set out the conditions of buying and using the ThinkTrim app and the rights and duties of the operator and the customer."] },
       { h: "2. Operator", p: ["[TODO: business name, representative, business registration number, mail-order business report number, address, phone, email]"] },
       { h: "3. Product", p: [
-        "ThinkTrim is in development. No performance results have been measured yet.",
+        "ThinkTrim is an alpha release.",
         "The product is the ThinkTrim installer for Windows. The installer is not code-signed. No ready-made model packs are included.",
       ] },
       { h: "4. Purchase", p: ["Payment is made through Groble. Price: ₩29,000."] },

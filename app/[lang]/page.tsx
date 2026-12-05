@@ -163,10 +163,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           ))}
         </div>
       </Section>
-
-      <Section id="results" label={d.results.label} title={d.results.title}>
-        <p className="mono mt-6 text-sm text-muted">{d.results.body}</p>
-      </Section>
     </>
   );
 }

@@ -1,6 +1,6 @@
 # ThinkTrim website
 
-Next.js site for the ThinkTrim Windows app (in development). English at `/en`, Korean at `/ko`.
+Next.js site for the ThinkTrim Windows app (alpha). English at `/en`, Korean at `/ko`.
 
 ```bash
 npm install
