@@ -7,7 +7,10 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return [{ source: "/", destination: "/en", permanent: false }];
+    return [
+      { source: "/", destination: "/en", permanent: false },
+      { source: "/ko/:path*", destination: "/en/:path*", permanent: false }, // Korean removed for now
+    ];
   },
 };
 

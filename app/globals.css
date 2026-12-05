@@ -12,8 +12,8 @@
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
-  --font-sans: var(--font-latin), var(--font-kr), system-ui, sans-serif;
-  --font-mono: var(--font-mono-latin), var(--font-kr), ui-monospace, monospace;
+  --font-sans: var(--font-latin), system-ui, sans-serif;
+  --font-mono: var(--font-mono-latin), ui-monospace, monospace;
 }
 
 html {
@@ -24,19 +24,16 @@ html {
 body {
   /* html paints the page colour; a body background would hide .bg-scene (z-index -1) */
   color: var(--fg);
-  font-family: var(--font-latin), var(--font-kr), system-ui, sans-serif;
+  font-family: var(--font-latin), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
 }
-html[lang="ko"] body {
-  word-break: keep-all;
-}
 h1, h2, h3 {
   text-wrap: balance;
-  font-family: var(--font-mono-latin), var(--font-kr), ui-monospace, monospace;
+  font-family: var(--font-mono-latin), ui-monospace, monospace;
 }
 .mono {
-  font-family: var(--font-mono-latin), var(--font-kr), ui-monospace, monospace;
+  font-family: var(--font-mono-latin), ui-monospace, monospace;
 }
 
 /* Quiet ruled grid + grain: gives the glass edges something to bend */
@@ -111,7 +108,7 @@ h1, h2, h3 {
   min-height: 44px;
   padding: 0 1.1rem;
   border-radius: 0;
-  font-family: var(--font-mono-latin), var(--font-kr), ui-monospace, monospace;
+  font-family: var(--font-mono-latin), ui-monospace, monospace;
   font-size: 0.9rem;
   transition: background 0.15s, color 0.15s;
 }

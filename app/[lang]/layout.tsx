@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, IBM_Plex_Mono, Noto_Sans_KR } from "next/font/google";
+import { Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { isLang, langs, t } from "@/lib/content";
@@ -9,7 +9,6 @@ import Footer from "@/components/Footer";
 
 const sans = Instrument_Sans({ variable: "--font-latin", subsets: ["latin"] });
 const mono = IBM_Plex_Mono({ variable: "--font-mono-latin", subsets: ["latin"], weight: ["400", "500"] });
-const kr = Noto_Sans_KR({ variable: "--font-kr", subsets: ["latin"], display: "swap" });
 
 export const dynamicParams = false;
 export const generateStaticParams = () => langs.map((lang) => ({ lang }));
@@ -30,7 +29,7 @@ export default async function Layout({
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   return (
-    <html lang={lang} className={`${sans.variable} ${mono.variable} ${kr.variable}`}>
+    <html lang={lang} className={`${sans.variable} ${mono.variable}`}>
       <body className="min-h-screen flex flex-col">
         <div className="bg-scene" aria-hidden />
         <div className="grain" aria-hidden />
