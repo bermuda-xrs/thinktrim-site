@@ -3,6 +3,7 @@ import { Instrument_Sans, IBM_Plex_Mono, Noto_Sans_KR } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { isLang, langs, t } from "@/lib/content";
+import LiquidGlass from "@/components/LiquidGlass";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
@@ -39,6 +40,7 @@ export default async function Layout({
         <Nav lang={lang} />
         <main id="main" className="flex-1">{children}</main>
         <Footer lang={lang} />
+        <LiquidGlass />
       </body>
     </html>
   );
