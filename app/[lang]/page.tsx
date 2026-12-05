@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GROBLE_TUNE, isLang, t } from "@/lib/content";
+import { GROBLE_APP, isLang, t } from "@/lib/content";
 
 // Editorial section: narrow label rail on the left, content on the right, hairline above.
 const Section = ({ id, label, title, children }: { id?: string; label: string; title: string; children?: React.ReactNode }) => (
@@ -42,7 +41,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <h1 className="mt-7 text-[2rem] font-medium leading-[1.1] tracking-[-0.04em] md:text-[3.25rem]">{d.hero.title}</h1>
           <p className="mt-6 max-w-xl text-lg text-muted">{d.hero.sub}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href={`/${lang}/request`} className="btn btn-solid">{d.hero.cta}</Link>          </div>
+            <a href="#get" className="btn btn-solid">{d.hero.cta}</a>
+          </div>
         </div>
 
         <figure className="glass" aria-label={d.trace.note}>
@@ -84,9 +84,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <p className="rule pt-6 text-fg md:max-w-2xl">{d.how.note}</p>
       </Section>
 
-      <Section id="tiers" label={d.tiers.label} title={d.tiers.title}>
+      <Section id="editions" label={d.editions.label} title={d.editions.title}>
         <div className="mt-10">
-          {d.tiers.items.map((x) => (
+          {d.editions.items.map((x) => (
             <div key={x.name} className="rule grid gap-2 py-6 md:grid-cols-[14rem_1fr_12rem] md:gap-6">
               <h3 className="text-2xl font-medium">{x.name}</h3>
               <p className="max-w-xl text-muted">{x.d}</p>
@@ -94,6 +94,28 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </div>
           ))}
         </div>
+        <p className="rule pt-6 text-fg md:max-w-2xl">{d.editions.note}</p>
+      </Section>
+
+      <Section id="app" label={d.app.label} title={d.app.title}>
+        <p className="mt-6 max-w-2xl text-lg text-muted">{d.app.body}</p>
+        <div className="glass mt-10">
+          <div className="titlebar mono" aria-hidden>
+            <span className="dot" /><span className="dot" /><span className="dot" />
+            <span className="ml-3">thinktrim — app</span>
+          </div>
+          <dl className="px-6 md:px-10">
+            {d.app.tabs.map((x, i) => (
+              <div key={x.t} className={`grid gap-2 py-5 md:grid-cols-[10rem_1fr] md:gap-6 ${i ? "rule" : ""}`}>
+                <dt className="mono">{x.t}</dt>
+                <dd className="max-w-2xl text-muted">{x.d}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <h3 className="mt-12 font-medium">{d.app.needsTitle}</h3>
+        <ul className="mt-4 max-w-2xl space-y-3 text-muted">{d.app.needs.map((s) => <li key={s}>{s}</li>)}</ul>
+        <p className="rule mt-8 max-w-2xl pt-6">{d.app.privacy}</p>
       </Section>
 
       <Section label={d.endless.label} title={d.endless.title}>
@@ -106,40 +128,22 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </Section>
 
-      <Section id="service" label={d.service.label} title={d.service.title}>
-        <div className="glass mt-10">
+      <Section id="get" label={d.get.label} title={d.get.title}>
+        <div className="glass mt-10 max-w-2xl">
           <div className="titlebar mono" aria-hidden>
             <span className="dot" /><span className="dot" /><span className="dot" />
-            <span className="ml-3">thinktrim tune</span>
+            <span className="ml-3">ThinkTrim-Setup.exe</span>
           </div>
-          <div className="grid gap-8 p-6 md:grid-cols-2 md:p-10">
-          <div>
-            <h3 className="font-medium">{d.service.sendTitle}</h3>
-            <ul className="mt-4 space-y-3 text-muted">{d.service.send.map((s) => <li key={s}>{s}</li>)}</ul>
-          </div>
-          <div>
-            <h3 className="font-medium">{d.service.getTitle}</h3>
-            <ul className="mt-4 space-y-3 text-muted">{d.service.get.map((s) => <li key={s}>{s}</li>)}</ul>
-          </div>
-          <div className="rule pt-6 md:col-span-2">
-            {d.service.price.items.map((x, i) => (
-              <div key={x.name} className={`mono flex flex-wrap items-center justify-between gap-4 py-3 ${i ? "rule" : ""} ${x.buy ? "" : "text-muted"}`}>
-                <span>{x.name}</span>
-                <span className="flex flex-wrap items-center gap-4">
-                  <span>{x.amount}</span>
-                  {x.buy ? (
-                    <a href={GROBLE_TUNE} target="_blank" rel="noopener noreferrer" className="btn btn-solid">{d.service.price.pay}</a>
-                  ) : (
-                    <span className="border border-white/30 px-3 py-2 text-sm">{d.service.price.soon}</span>
-                  )}
-                </span>
-              </div>
-            ))}
-            <p className="rule pt-4 text-sm text-muted">{d.service.price.note}</p>
+          <div className="p-6 md:p-8">
+            <p className="text-muted">{d.get.body}</p>
+            <p className="mono mt-6 text-2xl">{d.get.price}</p>
             <div className="mt-4">
-              <Link href={`/${lang}/request`} className="btn glass">{d.service.cta}</Link>
+              {GROBLE_APP ? (
+                <a href={GROBLE_APP} target="_blank" rel="noopener noreferrer" className="btn btn-solid">{d.get.buy}</a>
+              ) : (
+                <span className="mono inline-block border border-white/30 px-3 py-2 text-sm">{d.get.soon}</span>
+              )}
             </div>
-          </div>
           </div>
         </div>
       </Section>

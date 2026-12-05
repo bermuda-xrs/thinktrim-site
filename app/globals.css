@@ -155,20 +155,6 @@ h1, h2, h3 {
   }
 }
 
-.field {
-  width: 100%;
-  min-height: 44px;
-  padding: 0.6rem 0.9rem;
-  border-radius: 0;
-  background: #0a0a0a;
-  border: 1px solid #5c5c5c;
-  color: var(--fg);
-  font-family: var(--font-mono-latin), var(--font-kr), ui-monospace, monospace;
-}
-.field[aria-invalid="true"] {
-  border: 2px dashed #ffffff;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .trace-line,
   .cursor {

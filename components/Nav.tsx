@@ -11,13 +11,13 @@ export default function Nav({ lang }: { lang: Lang }) {
         <Link href={`/${lang}`} className="inline-flex min-h-11 items-center font-mono text-sm tracking-tight">ThinkTrim</Link>
         <div className="flex items-center gap-1">
           <a href={`/${lang}#how`} className={link}>{d.nav.how}</a>
-          <a href={`/${lang}#tiers`} className={link}>{d.nav.tiers}</a>
-          <a href={`/${lang}#service`} className={link}>{d.nav.service}</a>
+          <a href={`/${lang}#editions`} className={link}>{d.nav.editions}</a>
+          <a href={`/${lang}#app`} className={link}>{d.nav.app}</a>
           <a href={`/${lang}#faq`} className={link}>{d.nav.faq}</a>
           <Link href={`/${other}`} hrefLang={other} lang={other} className="inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-xs text-muted hover:text-fg" aria-label={other === "ko" ? "KO 한국어" : "EN English"}>
             {other.toUpperCase()}
           </Link>
-          <Link href={`/${lang}/request`} className="btn btn-solid whitespace-nowrap text-sm">{d.nav.request}</Link>
+          <a href={`/${lang}#get`} className="btn btn-solid whitespace-nowrap text-sm">{d.nav.get}</a>
         </div>
       </nav>
     </header>

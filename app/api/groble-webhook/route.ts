@@ -58,8 +58,6 @@ export async function POST(req: Request) {
     `Buyer: ${o.buyer?.displayName ?? "(not provided)"} <${o.buyer?.email ?? "no email"}>`,
     `Order id: ${o.merchantUid ?? "?"}`,
     `Time: ${o.payment?.purchasedAt ?? evt.occurredAt ?? "?"}`,
-    "",
-    "Next: match the buyer email to their /request form email.",
   ].join("\n");
 
   const rk = process.env.RESEND_API_KEY;
