@@ -2,8 +2,8 @@ export const langs = ["en"] as const;
 export type Lang = (typeof langs)[number];
 export const isLang = (s: string): s is Lang => (langs as readonly string[]).includes(s);
 
-// Groble product page for the app. Empty until the product is on sale, so the page shows "Coming soon".
-export const GROBLE_APP = process.env.GROBLE_URL_APP ?? "";
+// Public Groble product page for the app (override with GROBLE_URL_APP)
+export const GROBLE_APP = process.env.GROBLE_URL_APP ?? "https://groble.im/products/5c5TtU";
 
 type Block = { t: string; d: string };
 
