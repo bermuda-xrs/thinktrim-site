@@ -41,7 +41,7 @@ export const legal: Record<Lang, Record<Page, Section[]>> = {
         "ThinkTrim is an alpha release.",
         "The product is the ThinkTrim installer for Windows. The installer is not code-signed. No ready-made model packs are included.",
       ] },
-      { h: "4. Purchase", p: ["Payment is made through Groble. Price: ₩29,000."] },
+      { h: "4. Purchase", p: ["Payment is made through Groble. Price: ₩31,500."] },
       { h: "5. Delivery", p: ["Delivered after payment as a download link (Google Drive) through Groble. [TODO: download period, which updates are included]"] },
       { h: "6. Requirements", p: ["Windows is required. Preparing editions needs further software and enough memory, or a cloud GPU that you rent and pay for."] },
       { h: "7. Licences", p: ["ThinkTrim source code is MIT-licensed. Qwen models are Apache 2.0 and llama.cpp is MIT. These terms do not limit your rights under those licences."] },

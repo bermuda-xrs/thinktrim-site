@@ -121,7 +121,7 @@ const en: Dict = {
     label: "Get the app",
     title: "The ThinkTrim app for Windows.",
     body: "The code is open source (MIT). What you buy is the ready-made Windows installer, about 0.8 GB. It is not code-signed, so Windows may warn you when you open it.",
-    price: "₩29,000",
+    price: "₩31,500",
     buy: "Buy with Groble",
     soon: "Coming soon",
   },
